@@ -1,0 +1,45 @@
+Much of the operations in `Muspel` require working with a simulation or model atmospheres. These have to be loaded into structures such as `Atmosphere1D` or `Atmosphere3D`. Note that a 3D model can be loaded into both a `Atmosphere1D` and `Atmosphere3D`, the difference is that `Atmosphere1D` has only the vertical velocity, while `Atmosphere3D` has the full vector.
+
+## Loading atmospheres
+
+If you have all the variables, you can load them into an atmosphere structure in the following way:
+
+```julia
+julia> using Muspel
+julia> my_atoms = Atmosphere1D(nx, ny, nz, z, temperature, vz, n_e, nH1, n_p)
+```
+
+Where `n_e` is the electron density, `nH1` the neutral hydrogen density and `n_p` the proton density. All quantities in SI. 
+
+But it is unlikely you already have all of these variables. Most often, you'll have atmosphere file(s), usually Bifrost format, RH 1.5D, or Multi3D. Currently, `Muspel` has no native support for Bifrost files (have a look at [BifrostTools](https://github.com/ita-solar/BifrostTools.jl), which provide a start). So the supported atmospheres are currently RH 1.5D and Multi3D. Here is how to load them:
+
+**RH 1.5D atmospheres:**
+
+```julia
+julia> my_atmos = read_atmos_rh(atmos_file)
+```
+
+**Multi3D atmospheres:**
+
+```julia
+julia> my_atmos = read_atmos_multi3d(mesh_file, atmos_file)
+```
+
+Note that for Multi3D you need both the mesh file and the (input) atmosphere file. These functions calculate automatically the number density of neutral hydrogen and protons. However, if you already have hydrogen populations from a non-LTE run, there are other functions that use the NLTE populations instead (and also return the hydrogen populations): 
+
+**RH 1.5D atmospheres with hydrogen in NLTE:**
+
+```julia
+julia> my_atmos, h_pops = read_atmos_hpops_rh(atmos_file, aux_file)
+```
+Where `aux_file` is a file of type `output_aux.hdf5` that contains populations for a hydrogen atom.
+
+**Multi3D atmospheres with hydrogen in NLTE:**
+
+```julia
+julia> my_atmos, h_pops = read_atmos_hpops_multi3d(mesh_file, atmos_file, hpops_file)
+```
+Where `hpops_file` is a file of type `out_pop` that contains populations for a hydrogen atom.
+
+
+
