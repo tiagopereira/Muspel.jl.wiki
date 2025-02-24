@@ -71,3 +71,24 @@ $ julia -t 8
 ```
 Note that threads are only used if the Julia code explicitly uses them, otherwise everything will run in single thread.
 
+Other ways of starting Julia is via jupyter. When you installed `IJulia` above, this should have already created jupyter kernels that are visible when you start jupyter in your machine. However, by default these kernels are for single thread only. To start julia in jupyter with multiple threads, the recommended way is to set the environment variable `JULIA_NUM_THREADS` **before** you start jupyter, e.g.:
+
+```bash
+$ export JULIA_NUM_THREADS=8
+$ jupyter lab
+```
+
+## 4. Updating Julia and packages
+
+* A minor version update (e.g. from 1.11.2 to 1.11.3) is harmless and requires little change (just ensure that `$PATH` points to the correct place). When you start the new version, you may want to go to the package manager and precompile everything, to ensure faster loading times:
+```julia
+(@v1.11) pkg> precompile
+```
+
+* A major version update (e.g. from 1.10.8 to 1.11.1) requires not just updating `$PATH`, but installing all the packages again (see above), since Julia splits the packages by version name.
+* To update Muspel, Transparency, and AtomicData, it depends on how you installed them. Default install: 
+```julia
+(@v1.11) pkg> update Muspel
+```
+
+* Developer install: just go to the repository directory and do `git pull`.
