@@ -1,7 +1,5 @@
 Much of the operations in `Muspel` require working with a simulation or model atmospheres. These have to be loaded into structures such as `Atmosphere1D` or `Atmosphere3D`. Note that a 3D model can be loaded into both a `Atmosphere1D` and `Atmosphere3D`, the difference is that `Atmosphere1D` has only the vertical velocity, while `Atmosphere3D` has the full vector.
 
-## Loading atmospheres
-
 If you have all the variables, you can load them into an atmosphere structure in the following way:
 
 ```julia
