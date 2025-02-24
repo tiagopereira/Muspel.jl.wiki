@@ -1,5 +1,7 @@
 Much of the operations in `Muspel` require working with a simulation or model atmospheres. These have to be loaded into structures such as `Atmosphere1D` or `Atmosphere3D`. Note that a 3D model can be loaded into both a `Atmosphere1D` and `Atmosphere3D`, the difference is that `Atmosphere1D` has only the vertical velocity, while `Atmosphere3D` has the full vector.
 
+## Manual loading
+
 If you have all the variables, you can load them into an atmosphere structure in the following way:
 
 ```julia
@@ -9,7 +11,9 @@ julia> my_atoms = Atmosphere1D(nx, ny, nz, z, temperature, vz, n_e, nH1, n_p)
 
 Where `n_e` is the electron density, `nH1` the neutral hydrogen density and `n_p` the proton density. All quantities in SI. 
 
-But it is unlikely you already have all of these variables. Most often, you'll have atmosphere file(s), usually Bifrost format, RH 1.5D, or Multi3D. Currently, `Muspel` has no native support for Bifrost files (have a look at [BifrostTools](https://github.com/ita-solar/BifrostTools.jl), which provide a start). So the supported atmospheres are currently RH 1.5D and Multi3D. Here is how to load them:
+## Helper functions
+
+It is unlikely you already have all of the variables for a manual load. Most often, you'll have atmosphere file(s), usually Bifrost format, RH 1.5D, or Multi3D. Currently, `Muspel` has no native support for Bifrost files (have a look at [BifrostTools](https://github.com/ita-solar/BifrostTools.jl), which provide a start). So the supported atmospheres are currently RH 1.5D and Multi3D. Here is how to load them:
 
 **RH 1.5D atmospheres:**
 
