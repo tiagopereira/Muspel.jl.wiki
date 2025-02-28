@@ -13,7 +13,7 @@ export PATH=/Applications/Julia-1.11.app/Contents/Resources/julia/bin/:$PATH
 * Then its time to start installing packages. Julia installs packages into a folder in your user directory (in macOS and Linux, it will be under `~/.julia`). To install packages in Julia, the easiest is to enter its package manager in the Julia REPL. Press the `]` key, and the prompt will change from `julia>` to something like `(@v1.11) pkg>`. In the package manager, packages are installed with "add package_name".
 * For scientific programming in Julia, I recommend installing the following packages all in one command:
 ```julia
-(@v1.11) pkg> add add BenchmarkTools Coverage Distributions Polynomials ProgressMeter IJulia Unitful PhysicalConstants FortranFiles HDF5 OhMyREPL PyCall PyPlot LaTeXStrings Interpolations Revise SpecialFunctions StaticArrays UnitfulRecipes YAML
+add BenchmarkTools Coverage Distributions Polynomials ProgressMeter IJulia Unitful PhysicalConstants FortranFiles HDF5 OhMyREPL PyCall PyPlot LaTeXStrings Interpolations Revise SpecialFunctions StaticArrays UnitfulRecipes YAML
 ```
 * Note that the above does **not** install `Muspel` (this is covered below). It includes `IJulia`, which are jupyter kernels for Julia and `PyPlot`, which is a Julia interface to `matplotlib`. Both of these need python, and by default Julia will create its own conda installation to get all the python stuff. 
 * One of the packages installed above is `OhMyREPL`, which makes the REPL look nicer. I recommend loading it by default, together also with the `Revise` package. To do this, create a file under `~/.julia/config/startup.jl` (or edit it if already exists), with the contents:
@@ -42,7 +42,7 @@ end
 * Default install:
 
 ```julia
-(@v1.11) pkg> add Muspel Transparency AtomicData
+add Muspel Transparency AtomicData
 ```
 * Developer install:
    * Start by cloning the repositories of [Muspel](https://github.com/tiagopereira/muspel.jl), [Transparency](https://github.com/tiagopereira/Transparency.jl) and [AtomicData](https://github.com/tiagopereira/AtomicData.jl) into folders in your machine.
